@@ -28,9 +28,8 @@ be set to `"container.enderchest"` to use vanilla translations
 ## Commands & their permissions
 
 - `/<command>` - opens the player's ender chest  
-  Permission: `blossom.ender-chest` (default: true)
+  Permission: `blossom-ender-chest:ender-chest` (default: ALL)
 
-A player with the permission `blossom.ender-chest.disallowed` (default: false) will not be able to use the commands.
 
 ## Translation keys
 

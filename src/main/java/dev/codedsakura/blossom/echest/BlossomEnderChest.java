@@ -5,12 +5,13 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.codedsakura.blossom.lib.BlossomLib;
 import dev.codedsakura.blossom.lib.config.ConfigManager;
-import dev.codedsakura.blossom.lib.permissions.Permissions;
 import dev.codedsakura.blossom.lib.text.TextUtils;
 import dev.codedsakura.blossom.lib.utils.CustomLogger;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.SimpleMenuProvider;
@@ -30,8 +31,7 @@ public class BlossomEnderChest implements ModInitializer {
         LOGGER.debug("loaded commands: {}", String.join(", ", CONFIG.commands));
         Arrays.stream(CONFIG.commands)
                 .forEach(cmdName -> BlossomLib.addCommand(literal(cmdName)
-                        .requires(Permissions.require("blossom.ender-chest", true)
-                                .and(Permissions.require("blossom.ender-chest.disallowed", false).negate()))
+                        .requires(PermissionPredicates.require(Identifier.fromNamespaceAndPath("blossom-ender-chest", "ender-chest"), true))
                         .executes(this::run)));
     }
 
