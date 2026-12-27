@@ -38,13 +38,17 @@ public class BlossomEnderChest implements ModInitializer {
     private int run(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
 
+        var title = Component.translatable(CONFIG.nameTranslationKey);
+        if (!"default".equalsIgnoreCase(CONFIG.nameColor)) {
+            title.withStyle(s -> s.withColor(TextUtils.parseColor(CONFIG.nameColor)));
+        }
+
         // see EnderChestBlock#onUse
         player.openMenu(new SimpleMenuProvider(
                 (syncId, inventory, playerEntity) -> ChestMenu.threeRows(
                         syncId, inventory, playerEntity.getEnderChestInventory()
                 ),
-                Component.translatable(CONFIG.nameTranslationKey)
-                        .withStyle(s -> s.withColor(TextUtils.parseColor(CONFIG.nameColor)))
+                title
         ));
         player.awardStat(Stats.OPEN_ENDERCHEST);
 

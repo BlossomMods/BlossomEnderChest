@@ -23,7 +23,8 @@ the mod at least once.
 `commands`: String\[] - list of commands that trigger this mod  
 `nameTranslationKey`: String - translation key for the ender chest name (default: `"blossom.ender-chest.name"`), can
 be set to `"container.enderchest"` to use vanilla translations  
-`nameColor`: String - the text color for the ender chest name
+`nameColor`: String - the text color for the ender chest name (default: `"light_purple"`).
+Set `"nameColor": "default"` to let the client or its resource pack choose the title color.
 
 ## Commands & their permissions
 
